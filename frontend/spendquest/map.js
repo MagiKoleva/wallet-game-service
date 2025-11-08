@@ -9,151 +9,120 @@ const taskText = document.getElementById("task-text");
 const btnA = document.getElementById("choice-a");
 const btnB = document.getElementById("choice-b");
 
-document.querySelectorAll(".node").forEach(node => {
-  node.addEventListener("click", () => {
-    const level = parseInt(node.dataset.level);
-    // Allow clicking on any task, not just the current level
-    loadTask(level);
-  });
+// Reward numbers array (for scaling)
+const rewards = [5, 10, 15, 20, 25];
 
-  // Add hover event to fetch and display task info
-  node.addEventListener("mouseenter", async () => {
-    const level = parseInt(node.dataset.level);
-    // Only fetch if we don't already have the data
-    if (!node.dataset.text) {
-      try {
-        const res = await fetch(`/api/spendquest/level/${level}`);
-        const scenario = await res.json();
-        node.dataset.text = scenario.text;
-        node.dataset.diff = scenario.difficulty.toUpperCase()[0];
-      } catch (error) {
-        console.error("Failed to load task data:", error);
-      }
-    }
-  });
+document.querySelectorAll(".node").forEach(node => {
+    node.addEventListener("click", () => loadTask(parseInt(node.dataset.level)));
+
+    node.addEventListener("mouseenter", async () => {
+        const level = parseInt(node.dataset.level);
+        if (!node.dataset.text) {
+            try {
+                const res = await fetch(`/api/spendquest/level/${level}`);
+                const scenario = await res.json();
+                node.dataset.text = scenario.text;
+                node.dataset.diff = scenario.difficulty.toUpperCase()[0];
+            } catch (error) {
+                console.error("Failed to load task data:", error);
+            }
+        }
+    });
 });
 
 async function loadTask(level) {
-  const res = await fetch(`/api/spendquest/level/${level}`);
-  const scenario = await res.json();
+    const res = await fetch(`/api/spendquest/level/${level}`);
+    const scenario = await res.json();
 
-  const node = document.querySelector(`.node[data-level="${level}"]`);
-  node.dataset.text = scenario.text;
-  node.dataset.diff = scenario.difficulty.toUpperCase()[0];
+    const node = document.querySelector(`.node[data-level="${level}"]`);
+    node.dataset.text = scenario.text;
+    node.dataset.diff = scenario.difficulty.toUpperCase()[0];
 
-  taskPanel.classList.remove("hidden");
-  taskText.textContent = scenario.text;
+    taskPanel.classList.remove("hidden");
+    taskText.textContent = scenario.text;
 
-  btnA.textContent = `${scenario.options[0].choice} (+${scenario.options[0].reward})`;
-  btnB.textContent = `${scenario.options[1].choice} (+${scenario.options[1].reward})`;
+    btnA.textContent = `${scenario.options[0].choice} (+${scenario.options[0].reward})`;
+    btnB.textContent = `${scenario.options[1].choice} (+${scenario.options[1].reward})`;
 
-  btnA.onclick = () => choose(scenario.id, scenario.options[0].reward, level);
-  btnB.onclick = () => choose(scenario.id, scenario.options[1].reward, level);
+    btnA.onclick = () => choose(scenario.options[0].reward, level);
+    btnB.onclick = () => choose(scenario.options[1].reward, level);
 }
 
-function choose(id, reward, level) {
-  coins += reward;
-  updateUI();
-  completeLevel(level);
-  taskPanel.classList.add("hidden");
+function choose(reward, level) {
+    coins += reward; // accumulate coins
+    if (coins > goal) coins = goal; // cap at goal
+    updateUI();
+    completeLevel(level);
+    taskPanel.classList.add("hidden");
 
-  if (coins >= goal || currentLevel > 8) {
-    openVault();
-  }
+    // Check if all nodes are completed
+    const allNodes = document.querySelectorAll(".node");
+    const allCompleted = [...allNodes].every(n => n.classList.contains("completed"));
+    if (allCompleted) openVault(); // vault opens only once at the end
 }
 
 function updateUI() {
-  coinText.textContent = `Coins: ${coins} / ${goal}`;
-  progressFill.style.width = Math.min((coins / goal) * 100, 100) + "%";
+    coinText.textContent = `Coins: ${coins} / ${goal}`;
+    progressFill.style.width = Math.min((coins / goal) * 100, 100) + "%";
 }
 
 function completeLevel(level) {
-  const node = document.querySelector(`.node[data-level="${level}"]`);
-  node.classList.add("completed");
-  // Update currentLevel to the next uncompleted level if this was the current one
-  if (level === currentLevel) {
-    currentLevel++;
-  }
+    const node = document.querySelector(`.node[data-level="${level}"]`);
+    node.classList.add("completed");
+    if (level === currentLevel) currentLevel++;
 }
 
-const rewards = [
-  "Discount coupon",
-  "5$",
-  "Additional MemoryMatch game",
-  "10 additional wallet points", 
-  "20% off your next purchase" 
-];
+function getRewardByCoins(coins) {
+    const maxCoins = goal;
+    const progressRatio = coins / maxCoins;
+    const maxRewardIndex = rewards.length - 1;
 
-function getRandomReward() {
-  return rewards[Math.floor(Math.random() * rewards.length)];
+    let rewardIndex = Math.floor(progressRatio * rewards.length);
+
+
+    if (rewardIndex > maxRewardIndex) rewardIndex = maxRewardIndex;
+
+    return rewards[rewardIndex];
 }
 
-// Confetti effect when reaching the goal
 function launchConfetti() {
-  const duration = 1500;
-  const end = Date.now() + duration;
-
-  (function frame() {
-    confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
-    confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
-
-    if (Date.now() < end) requestAnimationFrame(frame);
-  })();
+    const duration = 1500;
+    const end = Date.now() + duration;
+    (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+    })();
 }
 
 function openVault() {
-  const overlay = document.getElementById("vault-overlay");
-  const moneyBill = document.getElementById("money-bill");
-  const rewardText = document.getElementById("reward-text");
-  const rewardLabel = document.querySelector(".reward-label");
-  const billSeal = document.querySelector(".bill-seal");
-  const claimButton = document.getElementById("claim-reward");
-  
-  const goalReached = coins >= goal;
-  
-  if (goalReached) {
-    // Success case: show random reward, launch confetti, use gold bill
-    const randomReward = getRandomReward();
-    rewardText.textContent = randomReward;
-    moneyBill.classList.remove("failed");
-    moneyBill.classList.add("success");
-    claimButton.textContent = "Claim Reward";
+    const overlay = document.getElementById("vault-overlay");
+    const moneyBill = document.getElementById("money-bill");
+    const rewardText = document.getElementById("reward-text");
+    const rewardLabel = document.querySelector(".reward-label");
+    const billSeal = document.querySelector(".bill-seal");
+    const claimButton = document.getElementById("claim-reward");
+
+    const earnedReward = getRewardByCoins(coins);
+
+    rewardText.textContent = `${earnedReward} points!`;
     rewardLabel.style.display = "block";
     billSeal.style.display = "flex";
+    moneyBill.classList.remove("success", "failed");
+    moneyBill.classList.add("success");
+
+    claimButton.textContent = "Claim Reward";
     launchConfetti();
-  } else {
-    // Failure case: show failure message, no confetti, dark bill
-    rewardText.textContent = "You couldn't reach the goal! Try again next week.";
-    moneyBill.classList.remove("success");
-    moneyBill.classList.add("failed");
-    claimButton.textContent = "Close";
-    rewardLabel.style.display = "none";
-    billSeal.style.display = "none";
-  }
-  
-  overlay.classList.remove("hidden");
-  
-  // Animate money bill appearance
-  setTimeout(() => {
-    moneyBill.classList.add("show");
-  }, 100);
+
+    overlay.classList.remove("hidden");
+    setTimeout(() => moneyBill.classList.add("show"), 100);
 }
 
 document.getElementById("claim-reward").onclick = () => {
-  const rewardText = document.getElementById("reward-text").textContent;
-  const moneyBill = document.getElementById("money-bill");
-  const goalReached = coins >= goal;
-  
-  if (goalReached) {
+    const rewardText = document.getElementById("reward-text").textContent;
     alert(`🎉 ${rewardText} added to your wallet!`);
-  }
-  
-  const overlay = document.getElementById("vault-overlay");
-  
-  // Reset animations
-  moneyBill.classList.remove("show", "success", "failed");
-  
-  setTimeout(() => {
-    overlay.classList.add("hidden");
-  }, 600);
+    const overlay = document.getElementById("vault-overlay");
+    const moneyBill = document.getElementById("money-bill");
+    moneyBill.classList.remove("show", "success");
+    setTimeout(() => overlay.classList.add("hidden"), 600);
 };
