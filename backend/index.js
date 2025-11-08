@@ -41,52 +41,81 @@ app.get("/", (req, res) => {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Game Service</title>
       <style>
+        * {
+          box-sizing: border-box;
+        }
         body {
-          background: linear-gradient(135deg, #dff3ff, #bfe2ff);
+          background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
           min-height: 100vh;
           margin: 0;
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          font-family: "Segoe UI", sans-serif;
+          font-family: "Inter", "Segoe UI", sans-serif;
+          overflow-x: hidden;
         }
         h1 {
-          color: #063970;
-          margin-bottom: 40px;
+          background: linear-gradient(90deg, #a855f7, #ec4899, #f97316);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          font-size: 3.5rem;
+          font-weight: 800;
+          margin-bottom: 50px;
+          text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+          letter-spacing: -1px;
         }
         .games {
           display: flex;
-          gap: 30px;
+          gap: 40px;
+          flex-wrap: wrap;
+          justify-content: center;
         }
         .game-card {
-          background: white;
-          padding: 30px;
-          border-radius: 12px;
-          box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+          background: rgba(30, 20, 60, 0.7);
+          backdrop-filter: blur(10px);
+          padding: 40px;
+          border-radius: 20px;
+          border: 2px solid rgba(168, 85, 247, 0.3);
+          box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
           text-align: center;
-          transition: 0.3s ease;
+          transition: all 0.3s ease;
+          width: 300px;
         }
         .game-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+          transform: translateY(-10px);
+          box-shadow: 0 15px 50px rgba(168, 85, 247, 0.4);
+          border-color: rgba(168, 85, 247, 0.6);
         }
         .game-card h2 {
-          color: #063970;
+          background: linear-gradient(90deg, #a855f7, #ec4899);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          font-size: 2rem;
           margin-bottom: 15px;
+          font-weight: 700;
+        }
+        .game-card p {
+          color: rgba(255, 255, 255, 0.8);
+          margin-bottom: 25px;
+          font-size: 1rem;
         }
         .game-card a {
           display: inline-block;
-          margin-top: 15px;
-          padding: 10px 20px;
-          background: #063970;
+          padding: 12px 30px;
+          background: linear-gradient(90deg, #a855f7, #ec4899, #f97316);
           color: white;
           text-decoration: none;
-          border-radius: 8px;
-          transition: 0.2s ease;
+          border-radius: 25px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
         }
         .game-card a:hover {
-          background: #0b4f94;
+          transform: scale(1.05);
+          box-shadow: 0 6px 25px rgba(168, 85, 247, 0.6);
         }
       </style>
     </head>
