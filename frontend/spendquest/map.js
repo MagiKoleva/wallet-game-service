@@ -105,13 +105,31 @@ function openVault() {
   const overlay = document.getElementById("vault-overlay");
   const moneyBill = document.getElementById("money-bill");
   const rewardText = document.getElementById("reward-text");
+  const rewardLabel = document.querySelector(".reward-label");
+  const billSeal = document.querySelector(".bill-seal");
+  const claimButton = document.getElementById("claim-reward");
   
-  // Get random reward
-  const randomReward = getRandomReward();
-  rewardText.textContent = randomReward;
+  const goalReached = coins >= goal;
   
-  // Launch confetti
-  launchConfetti();
+  if (goalReached) {
+    // Success case: show random reward, launch confetti, use gold bill
+    const randomReward = getRandomReward();
+    rewardText.textContent = randomReward;
+    moneyBill.classList.remove("failed");
+    moneyBill.classList.add("success");
+    claimButton.textContent = "Claim Reward";
+    rewardLabel.style.display = "block";
+    billSeal.style.display = "flex";
+    launchConfetti();
+  } else {
+    // Failure case: show failure message, no confetti, dark bill
+    rewardText.textContent = "You couldn't reach the goal! Try again next week.";
+    moneyBill.classList.remove("success");
+    moneyBill.classList.add("failed");
+    claimButton.textContent = "Close";
+    rewardLabel.style.display = "none";
+    billSeal.style.display = "none";
+  }
   
   overlay.classList.remove("hidden");
   
@@ -123,12 +141,17 @@ function openVault() {
 
 document.getElementById("claim-reward").onclick = () => {
   const rewardText = document.getElementById("reward-text").textContent;
-  alert(`🎉 ${rewardText} added to your wallet!`);
-  const overlay = document.getElementById("vault-overlay");
   const moneyBill = document.getElementById("money-bill");
+  const goalReached = coins >= goal;
+  
+  if (goalReached) {
+    alert(`🎉 ${rewardText} added to your wallet!`);
+  }
+  
+  const overlay = document.getElementById("vault-overlay");
   
   // Reset animations
-  moneyBill.classList.remove("show");
+  moneyBill.classList.remove("show", "success", "failed");
   
   setTimeout(() => {
     overlay.classList.add("hidden");

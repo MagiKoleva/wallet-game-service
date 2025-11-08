@@ -102,9 +102,10 @@ body {
 
 #task-text {
   margin-bottom: 20px;
-  font-size: 16px;
+  font-size: 20px;
   color: #063970;
   line-height: 1.5;
+  font-weight: 500;
 }
 
 /* Choice Buttons - MemoryMatch style */
@@ -172,6 +173,24 @@ body {
   opacity: 1;
 }
 
+/* Failed state - dark gray bill */
+#money-bill.failed {
+  background: linear-gradient(135deg, #4a4a4a, #6b6b6b, #4a4a4a);
+  border: 4px solid #3a3a3a;
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Success state - gold bill (default) */
+#money-bill.success {
+  background: linear-gradient(135deg, #d4af37, #f4e4bc, #d4af37);
+  border: 4px solid #b8941f;
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 20px rgba(255,255,255,0.2);
+}
+
 .bill-pattern {
   position: absolute;
   top: 0;
@@ -195,11 +214,21 @@ body {
   justify-content: space-between;
 }
 
+/* Center content vertically when failed */
+#money-bill.failed .bill-content {
+  justify-content: center;
+}
+
 .bill-header {
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
   margin-bottom: 20px;
+}
+
+/* Hide header when failed */
+#money-bill.failed .bill-header {
+  display: none;
 }
 
 .bill-seal {
@@ -215,9 +244,26 @@ body {
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
+/* Dark seal for failed state */
+#money-bill.failed .bill-seal {
+  background: rgba(100,100,100,0.3);
+  border: 3px solid #2a2a2a;
+}
+
 .bill-reward {
   text-align: center;
   margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+/* Center the reward text when failed */
+#money-bill.failed .bill-reward {
+  justify-content: center;
+  align-items: center;
 }
 
 .reward-label {
@@ -230,6 +276,11 @@ body {
   opacity: 0.8;
 }
 
+/* Dark text for failed state */
+#money-bill.failed .reward-label {
+  color: #e0e0e0;
+}
+
 .reward-text {
   font-size: 24px;
   font-weight: 700;
@@ -237,6 +288,12 @@ body {
   text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
   margin: 0;
   min-height: 32px;
+}
+
+/* Dark text for failed state */
+#money-bill.failed .reward-text {
+  color: #e0e0e0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
 }
 
 .bill-footer {
@@ -251,6 +308,11 @@ body {
   font-weight: 600;
   color: #1a472a;
   font-style: italic;
+}
+
+/* Dark signature for failed state */
+#money-bill.failed .bill-signature {
+  color: #b0b0b0;
 }
 
 #claim-reward {
@@ -276,4 +338,15 @@ body {
 
 #claim-reward:active {
   transform: translateY(0);
+}
+
+/* Button styling for failed state */
+#money-bill.failed #claim-reward {
+  background: linear-gradient(135deg, #5a5a5a, #4a4a4a);
+  color: #e0e0e0;
+  border: 2px solid #3a3a3a;
+}
+
+#money-bill.failed #claim-reward:hover {
+  background: linear-gradient(135deg, #6a6a6a, #5a5a5a);
 }
