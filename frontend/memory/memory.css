@@ -1,0 +1,93 @@
+/* Page Background */
+body {
+  background: linear-gradient(135deg, #dff3ff, #bfe2ff);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Main Container */
+#memory-game {
+  text-align: center;
+}
+
+/* Title */
+#memory-game h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: #063970;
+}
+
+/* Coins Display */
+#coins-earned {
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #063970;
+}
+
+/* Grid Layout */
+#card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Card Base Style */
+.card {
+  position: relative;
+  width: 100%;
+  padding-top: 120%; /* Square */
+  background: rgba(255, 255, 255, 0.4); /* Transparent back */
+  border-radius: 12px;
+  border: 2px solid #ffffff60;
+  cursor: pointer;
+  transition: 0.25s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Emoji (Flipped State) */
+.card.flipped {
+  background: #ffffff;
+  border: 2px solid #ffd447;
+}
+
+.card .emoji {
+  font-size: 2.2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Perfect centering */
+}
+
+/* Hover effect for unflipped cards */
+.card:not(.flipped):hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* Restart Button */
+#restart-game {
+  margin-top: 18px;
+  padding: 10px 18px;
+  background: #063970;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+#restart-game:hover {
+  background: #0b4f94;
+  transform: translateY(-2px);
+}
