@@ -71,7 +71,7 @@ const scenarios = [
     text: "Weekend outing 🌇",
     options: [
       { choice: "Picnic, games, walks", reward: 15 },
-      { choice: "Fancy rooftop cocktail night", reward: 5 }
+      { choice: "Rooftop cocktail night", reward: 5 }
     ]
   }
 ];
