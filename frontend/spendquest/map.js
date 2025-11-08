@@ -22,7 +22,7 @@ document.querySelectorAll(".node").forEach(node => {
     // Only fetch if we don't already have the data
     if (!node.dataset.text) {
       try {
-        const res = await fetch(`http://localhost:5000/api/spendquest/level/${level}`);
+        const res = await fetch(`/api/spendquest/level/${level}`);
         const scenario = await res.json();
         node.dataset.text = scenario.text;
         node.dataset.diff = scenario.difficulty.toUpperCase()[0];
@@ -34,7 +34,7 @@ document.querySelectorAll(".node").forEach(node => {
 });
 
 async function loadTask(level) {
-  const res = await fetch(`http://localhost:5000/api/spendquest/level/${level}`);
+  const res = await fetch(`/api/spendquest/level/${level}`);
   const scenario = await res.json();
 
   const node = document.querySelector(`.node[data-level="${level}"]`);

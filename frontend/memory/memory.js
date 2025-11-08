@@ -7,7 +7,7 @@ let tries = 0;
 document.getElementById("restart-game").addEventListener("click", startGame);
 
 async function startGame() {
-  const res = await fetch("http://localhost:5000/api/memory/start", {
+  const res = await fetch("/api/memory/start", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ userId })
@@ -48,7 +48,7 @@ async function flipCard(card) {
   if (flippedCards.length === 2) {
     const [first, second] = flippedCards;
 
-    const res = await fetch("http://localhost:5000/api/memory/check", {
+    const res = await fetch("/api/memory/check", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -78,7 +78,7 @@ async function flipCard(card) {
     flippedCards = [];
 
     // Check if game finished
-    const result = await fetch(`http://localhost:5000/api/memory/results/${userId}`);
+    const result = await fetch(`/api/memory/results/${userId}`);
     const resultData = await result.json();
 
     if (resultData.finished) {
