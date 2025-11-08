@@ -139,7 +139,7 @@ app.get("/", (req, res) => {
 });
 
 // Start server
-const PORT = 5000;
+const PORT = 5050;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🎮 Game Service is running on http://0.0.0.0:${PORT}`);
 });
