@@ -142,7 +142,7 @@ h2 {
 #choice-a,
 #choice-b {
   margin: 10px;
-  padding: 12px 25px;
+  padding: 12px 20px;
   background: linear-gradient(90deg, #a855f7, #ec4899);
   color: white;
   border: none;
@@ -152,6 +152,8 @@ h2 {
   transition: all 0.3s ease;
   font-weight: 600;
   box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+  width: 280px;
+  text-align: center;
 }
 
 #choice-a:hover,
